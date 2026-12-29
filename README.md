@@ -1,16 +1,33 @@
-# Flutter Date & Time App
+# Flutter Local Date & Time Clock
 
-A simple Flutter app that displays the **current date and time**, updating every second.  
-The time is shown in **12-hour format** with AM/PM.
+A Flutter clock app that reads the device's local date and time offline and refreshes every second.
+
+**Flutter · Dart**
 
 ---
 
 ## Features
 
-- Displays the **day of the week** (Monday, Tuesday, …)  
-- Displays the **month name** (January, February, …)  
-- Shows the **day of the month and year**  
-- Displays the **current time** in **12-hour format** with **AM/PM**  
-- Updates **every second** automatically  
+- Displays the current **day of the week**, **month name**, **day**, and **year**.
+- Shows the local time converted to **12-hour format** (`HH : MM : SS`), updating every second via `Timer.periodic`.
+
+## How It Differs from `worldTimeApp`
+
+Unlike [worldTimeApp](https://github.com/eyas-nofal/worldTimeApp), which fetches remote city timezones over HTTP, this app runs completely **offline** using `DateTime.now()` with manual weekday and month lookup lists in `lib/main.dart`.
+
+> **Alternate branch:** The [`solution_intl`](https://github.com/eyas-nofal/project3timeapp/tree/solution_intl) branch refactors date and 12-hour AM/PM formatting using the `intl` package's `DateFormat`.
 
 ---
+
+## Prerequisites & Setup
+
+### Prerequisites
+- **Flutter SDK** and **Dart SDK** `^3.9.2`
+
+### Run Locally
+```bash
+git clone https://github.com/eyas-nofal/project3timeapp.git
+cd project3timeapp
+flutter pub get
+flutter run
+```
